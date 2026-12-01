@@ -1,5 +1,10 @@
 # KMP App Icon
 
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.ahmedn-mohamed/kmp-app-icon)](https://central.sonatype.com/artifact/io.github.ahmedn-mohamed/kmp-app-icon)
+[![CI](https://github.com/AhmedN-Mohamed/kmp-app-icon/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmedN-Mohamed/kmp-app-icon/actions/workflows/ci.yml)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.3.0-7F52FF.svg?logo=kotlin)](https://kotlinlang.org)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 Lightweight **Kotlin Multiplatform** library for dynamically switching app launcher icons on **Android** (`<activity-alias>`) and **iOS** (`UIApplication.setAlternateIconName`) from shared Kotlin code.
 
 * **Zero UI/Compose dependency** — works with Compose Multiplatform, SwiftUI, XML Views, or pure KMP shared modules.
@@ -8,10 +13,19 @@ Lightweight **Kotlin Multiplatform** library for dynamically switching app launc
 
 ---
 
+## Supported Targets
+
+| Platform | Target | Minimum OS |
+|---|---|---|
+| Android | `androidTarget` | API 21 (Android 5.0+) |
+| iOS | `iosArm64`, `iosX64`, `iosSimulatorArm64` | iOS 13.0+ |
+
+---
+
 ## Installation
 
 ```kotlin
-// build.gradle.kts (commonMain)
+// build.gradle.kts (shared / composeApp)
 kotlin {
     sourceSets {
         commonMain.dependencies {
@@ -23,7 +37,7 @@ kotlin {
 
 ---
 
-## Usage
+## Quick Start
 
 ### 1. Define your icons in `commonMain`
 
@@ -52,17 +66,26 @@ val AppIcons = appIconConfig {
 
 **Android (`androidMain`):**
 ```kotlin
+import io.github.ahmednmohamed.appicon.AppIconManager
+import io.github.ahmednmohamed.appicon.createAppIconManager
+
 val iconManager: AppIconManager = createAppIconManager(context, AppIcons)
 ```
 
 **iOS (`iosMain`):**
 ```kotlin
+import io.github.ahmednmohamed.appicon.AppIconManager
+import io.github.ahmednmohamed.appicon.createAppIconManager
+
 val iconManager: AppIconManager = createAppIconManager(AppIcons)
 ```
 
 ### 3. Switch or inspect icons from `commonMain`
 
 ```kotlin
+import io.github.ahmednmohamed.appicon.AppIconManager
+import io.github.ahmednmohamed.appicon.AppIconResult
+
 suspend fun onSelectIcon(iconManager: AppIconManager, iconId: String) {
     if (!iconManager.isSupported()) return
 
@@ -128,12 +151,12 @@ iconManager.resetToDefault()
 
 ### iOS (`Info.plist` & Xcode)
 
-#### Option A — Xcode 13+ Asset Catalog (Recommended)
+#### Option A — Xcode 13+ Asset Catalog
 1. Add your alternate icon sets (e.g. `RamadanIcon`, `DarkIcon`) to `Assets.xcassets`.
 2. In Xcode **Build Settings**, enable **`Include All App Icon Assets` (`ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES`)**.
 
-#### Option B — `Info.plist` (`CFBundleIcons`)
-Declare `CFBundlePrimaryIcon` and `CFBundleAlternateIcons` in `Info.plist`:
+#### Option B — Bundle PNGs + `Info.plist` (`CFBundleIcons`)
+Include `<IconName>@2x.png` and `<IconName>@3x.png` in your app target resources and declare `CFBundleIcons` (plus `CFBundleIcons~ipad` if supporting iPad) in `Info.plist`:
 
 ```xml
 <key>CFBundleIcons</key>
@@ -161,20 +184,6 @@ Declare `CFBundlePrimaryIcon` and `CFBundleAlternateIcons` in `Info.plist`:
     </dict>
 </dict>
 ```
-
----
-
-## Publishing to Maven Central
-
-1. Update `GROUP`, `POM_URL`, `POM_DEVELOPER_*`, and `POM_SCM_*` in `gradle.properties` to match your verified Maven Central namespace (e.g. `io.github.<your-github-username>`).
-2. Add the following GitHub Actions secrets in your repository settings:
-   * `MAVEN_CENTRAL_USERNAME` & `MAVEN_CENTRAL_PASSWORD` (Sonatype Central Portal user token)
-   * `SIGNING_KEY_ID`, `SIGNING_KEY` (ASCII-armored GPG private key), `SIGNING_KEY_PASSWORD`
-3. Push a version tag (`git tag v0.1.0 && git push origin v0.1.0`) — `.github/workflows/release.yml` runs all tests and publishes automatically.
-4. To test locally first:
-   ```bash
-   ./gradlew :kmp-app-icon:publishToMavenLocal
-   ```
 
 ---
 
