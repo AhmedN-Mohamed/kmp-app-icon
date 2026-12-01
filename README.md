@@ -1,11 +1,11 @@
-# KMP App Icon
+# KMP Dynamic App Icon
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.ahmedn-mohamed/kmp-app-icon)](https://central.sonatype.com/artifact/io.github.ahmedn-mohamed/kmp-app-icon)
 [![CI](https://github.com/AhmedN-Mohamed/kmp-app-icon/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmedN-Mohamed/kmp-app-icon/actions/workflows/ci.yml)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.3.0-7F52FF.svg?logo=kotlin)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Lightweight **Kotlin Multiplatform** library for dynamically switching app launcher icons on **Android** (`<activity-alias>`) and **iOS** (`UIApplication.setAlternateIconName`) from shared Kotlin code.
+Lightweight **Kotlin Multiplatform** library for **dynamic app icon switching** at runtime—change alternate launcher icons on **Android** (`<activity-alias>`) and **iOS** (`UIApplication.setAlternateIconName`) from shared Kotlin code.
 
 * **Zero UI/Compose dependency** — works with Compose Multiplatform, SwiftUI, XML Views, or pure KMP shared modules.
 * **Zero CocoaPods required** — uses Apple's native `UIKit` APIs directly via Kotlin/Native.
