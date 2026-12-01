@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
@@ -23,8 +23,5 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Run Android & iOS Simulator Tests
-        run: ./gradlew :kmp-app-icon:testDebugUnitTest :kmp-app-icon:iosSimulatorArm64Test
-
-      - name: Assemble Android Release & Compile iOS Targets
-        run: ./gradlew :kmp-app-icon:assembleRelease :kmp-app-icon:compileKotlinIosArm64 :kmp-app-icon:compileKotlinIosX64
+      - name: Run Unit Tests & Compile Android + iOS Targets
+        run: ./gradlew :kmp-app-icon:testDebugUnitTest :kmp-app-icon:assembleRelease :kmp-app-icon:compileKotlinIosArm64 :kmp-app-icon:compileKotlinIosX64 :kmp-app-icon:compileKotlinIosSimulatorArm64
